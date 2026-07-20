@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-heading: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-ticker: "IBM Plex Mono", monospace;
+
+  /* Brand colours */
+  --color-foreground: #edeff3;
+  --color-slate: #5b6478;
+  --color-gold: #b19254;
+  --color-surface: #1b2233;
+  --color-positive: #3ddc84;
+  --color-surface-light: #232b3d;
+  --color-negative: #ff5c5c;
+  --color-background: #121826;
+  --color-muted: #8b93a7;
+
+  --animate-ticker: ticker 38s linear infinite;
+
+  @keyframes ticker {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-dvh overflow-x-clip bg-background font-body text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  button,
+  a {
+    @apply focus-visible:outline-none;
+  }
+
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  ::selection {
+    @apply bg-gold text-background;
+  }
+}
